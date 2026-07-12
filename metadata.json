@@ -1,0 +1,6 @@
+{
+  "name": "CrossRoads Auto Parts",
+  "description": "A premium digital automotive parts showroom connecting customers with high-quality used auto parts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
