@@ -15,6 +15,9 @@ export function ProductCard({ product }: { product: Product }) {
           src={product.image}
           alt={product.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1486262715619-6708146fbdc0?auto=format&fit=crop&q=80&w=800';
+          }}
         />
         <div className="absolute top-4 left-4 flex flex-col gap-2">
           <span className="bg-black/40 backdrop-blur-md backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full shadow-2xl shadow-black/50">

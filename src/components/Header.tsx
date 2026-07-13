@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Search, Phone } from 'lucide-react';
 import { cn } from '../lib/utils';
@@ -14,7 +14,17 @@ const navLinks = [
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' && searchQuery.trim()) {
+      setIsMobileMenuOpen(false);
+      navigate('/shop', { state: { query: searchQuery.trim() } });
+      setSearchQuery('');
+    }
+  };
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -75,6 +85,9 @@ export function Header() {
             <div className="relative">
               <input
                 type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={handleSearch}
                 placeholder="Search parts, OEM..."
                 className="pl-10 pr-4 py-2 bg-on-header/10 border border-on-header/20 rounded-full text-sm text-on-header placeholder:text-on-header-muted focus:outline-none focus:ring-2 focus:ring-accent-500/30 focus:border-accent-500 w-64 transition-all"
               />
@@ -113,6 +126,9 @@ export function Header() {
               <div className="relative mb-6">
                 <input
                   type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={handleSearch}
                   placeholder="Search parts, OEM..."
                   className="w-full pl-10 pr-4 py-3 bg-on-header/10 border border-on-header/20 rounded-lg text-sm text-on-header placeholder:text-on-header-muted focus:outline-none focus:border-accent-500"
                 />

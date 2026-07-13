@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Search, ShieldCheck, Truck, Clock, Wrench, Users, CreditCard, Map } from 'lucide-react';
 import { products, categories, testimonials, years, brands } from '../data/mockData';
@@ -8,7 +9,19 @@ import { SectionHeader } from '../components/SectionHeader';
 import { TrustElements } from '../components/TrustElements';
 
 export function Home() {
+  const [searchParams, setSearchParams] = useState({
+    year: '',
+    make: '',
+    model: '',
+    category: ''
+  });
+  const navigate = useNavigate();
   const featuredProducts = products.slice(0, 4);
+
+  const handleVehicleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigate('/shop', { state: searchParams });
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -92,32 +105,48 @@ export function Home() {
             </div>
           </div>
 
-          <form className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-4" onSubmit={(e) => e.preventDefault()}>
-            <select className="bg-transparent border border-border-glass text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 font-medium [&>option]:bg-zinc-900 [&>option]:text-white">
+          <form className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-4" onSubmit={handleVehicleSearch}>
+            <select 
+              value={searchParams.year}
+              onChange={(e) => setSearchParams({...searchParams, year: e.target.value})}
+              className="bg-transparent border border-border-glass text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 font-medium [&>option]:bg-zinc-900 [&>option]:text-white"
+            >
               <option value="">Year</option>
               {years.slice(0, 15).map(year => (
                 <option key={year} value={year}>{year}</option>
               ))}
             </select>
-            <select className="bg-transparent border border-border-glass text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 font-medium [&>option]:bg-zinc-900 [&>option]:text-white">
+            <select 
+              value={searchParams.make}
+              onChange={(e) => setSearchParams({...searchParams, make: e.target.value})}
+              className="bg-transparent border border-border-glass text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 font-medium [&>option]:bg-zinc-900 [&>option]:text-white"
+            >
               <option value="">Make</option>
               {brands.map(brand => (
                 <option key={brand} value={brand}>{brand}</option>
               ))}
             </select>
-            <select className="bg-transparent border border-border-glass text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 font-medium [&>option]:bg-zinc-900 [&>option]:text-white">
+            <select 
+              value={searchParams.model}
+              onChange={(e) => setSearchParams({...searchParams, model: e.target.value})}
+              className="bg-transparent border border-border-glass text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 font-medium [&>option]:bg-zinc-900 [&>option]:text-white"
+            >
               <option value="">Model</option>
               <option value="camry">Camry</option>
               <option value="civic">Civic</option>
               <option value="f150">F-150</option>
             </select>
-            <select className="bg-transparent border border-border-glass text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 font-medium [&>option]:bg-zinc-900 [&>option]:text-white">
+            <select 
+              value={searchParams.category}
+              onChange={(e) => setSearchParams({...searchParams, category: e.target.value})}
+              className="bg-transparent border border-border-glass text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 font-medium [&>option]:bg-zinc-900 [&>option]:text-white"
+            >
               <option value="">Category</option>
               {categories.map(c => (
                 <option key={c.id} value={c.name}>{c.name}</option>
               ))}
             </select>
-            <button className="bg-transparent hover:bg-white/10/5 text-white rounded-xl px-6 py-3 font-bold transition-colors md:col-span-4 lg:col-span-1 shadow-md">
+            <button type="submit" className="bg-transparent hover:bg-white/10/5 text-white rounded-xl px-6 py-3 font-bold transition-colors md:col-span-4 lg:col-span-1 shadow-md">
               Search
             </button>
           </form>

@@ -15,7 +15,7 @@ const iconMap: Record<string, ReactNode> = {
 
 export function CategoryCard({ category }: { category: Category }) {
   return (
-    <Link to={`/shop?category=${category.name}`}>
+    <Link to="/shop" state={{ category: category.name }}>
       <motion.div
         whileHover={{ y: -5 }}
         className="relative overflow-hidden rounded-2xl group shadow-2xl shadow-black/50 hover:shadow-xl transition-all duration-300 aspect-square sm:aspect-[4/3] cursor-pointer"
@@ -24,6 +24,9 @@ export function CategoryCard({ category }: { category: Category }) {
           src={category.image}
           alt={category.name}
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1486262715619-6708146fbdc0?auto=format&fit=crop&q=80&w=800';
+          }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-base/90 via-bg-base/40 to-transparent" />
         
