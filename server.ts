@@ -5,7 +5,7 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import nodemailer from 'nodemailer';
 
-dotenv.config();
+dotenv.config({ path: ['.env.local', '.env'] });
 
 async function startServer() {
   const app = express();
@@ -60,9 +60,9 @@ ${notes || 'None provided'}
       });
 
       res.json({ success: true, message: 'Email sent successfully' });
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error sending email:', error);
-      res.status(500).json({ success: false, message: 'Failed to send email' });
+      res.status(500).json({ success: false, message: error.message || 'Failed to send email' });
     }
   });
 
