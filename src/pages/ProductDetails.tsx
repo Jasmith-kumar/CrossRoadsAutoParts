@@ -2,9 +2,11 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { CheckCircle2, AlertCircle, ShieldCheck, Truck, Package, Info, ChevronRight } from 'lucide-react';
 import { products } from '../data/mockData';
+import { useQuote } from '../context/QuoteContext';
 
 export function ProductDetails() {
   const { id } = useParams();
+  const { openQuoteModal } = useQuote();
   const product = products.find(p => p.id === id) || products[0];
 
   if (!product) return <div>Product not found</div>;
@@ -100,12 +102,12 @@ export function ProductDetails() {
 
               {/* Action Area */}
               <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-border-glass">
-                <Link
-                  to="/contact"
+                <button
+                  onClick={() => openQuoteModal({ partName: product.name, partNumber: product.partNumber, category: product.category })}
                   className="flex-1 bg-accent-500 hover:bg-accent-600 text-text-main px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-lg shadow-accent-500/30 text-center flex items-center justify-center gap-2"
                 >
                   Request Final Quote
-                </Link>
+                </button>
                 <button className="sm:w-auto w-full glass-panel border border-border-glass-strong hover:border-white/20 text-text-main px-8 py-4 rounded-xl text-lg font-bold transition-all flex items-center justify-center">
                   Call Sales
                 </button>

@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Search, CarFront, CheckCircle2 } from 'lucide-react';
 import { years, brands } from '../data/mockData';
 
 export function VehicleSearch() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [selectedYear, setSelectedYear] = useState('');
   const [selectedMake, setSelectedMake] = useState('');
@@ -122,7 +124,7 @@ export function VehicleSearch() {
                   </p>
                   <button
                     className="bg-accent-500 hover:bg-accent-600 text-white px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-lg shadow-accent-500/30 flex items-center justify-center gap-2 mx-auto"
-                    onClick={() => window.location.href = '/shop'}
+                    onClick={() => navigate('/shop', { state: { year: selectedYear, make: selectedMake, model: selectedModel } })}
                   >
                     <Search size={20} />
                     View Guaranteed Fit Parts

@@ -1,16 +1,26 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Filter, ChevronDown, SlidersHorizontal } from 'lucide-react';
+import { Filter, ChevronDown, SlidersHorizontal, Search } from 'lucide-react';
 import { products, categories, conditions, brands } from '../data/mockData';
 import { ProductCard } from '../components/ProductCard';
+import { useQuote } from '../context/QuoteContext';
 
 export function Shop() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  
+  const location = useLocation();
+  const searchState = location.state as { year?: string; make?: string; model?: string; category?: string } | null;
+  const { openQuoteModal } = useQuote();
 
-  const filteredProducts = activeCategory 
+  let filteredProducts = activeCategory 
     ? products.filter(p => p.category === activeCategory)
     : products;
+
+  if (searchState?.make || searchState?.model) {
+    filteredProducts = filteredProducts.filter(p => p.compatibility.some(c => c.toLowerCase().includes(searchState.model?.toLowerCase() || '') || c.toLowerCase().includes(searchState.make?.toLowerCase() || '')));
+  }
 
   return (
     <div className="bg-transparent min-h-screen py-12">
@@ -119,18 +129,39 @@ export function Shop() {
 
           {/* Product Grid */}
           <div className="flex-1">
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {filteredProducts.map((product, idx) => (
-                <motion.div
-                  key={product.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.05 }}
+            {filteredProducts.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {filteredProducts.map((product, idx) => (
+                  <motion.div
+                    key={product.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.05 }}
+                  >
+                    <ProductCard product={product} />
+                  </motion.div>
+                ))}
+              </div>
+            ) : (
+              <div className="glass-panel rounded-2xl p-12 text-center flex flex-col items-center border border-border-glass">
+                <Search size={48} className="text-gray-400 mb-4" />
+                <h3 className="text-2xl font-display font-bold text-white mb-2">No Parts Found</h3>
+                <p className="text-text-muted mb-8 max-w-md">
+                  We couldn't find any exact matches in our online inventory for your search. We might have it in our warehouse or can source it for you.
+                </p>
+                <button
+                  onClick={() => openQuoteModal({ 
+                    year: searchState?.year,
+                    make: searchState?.make,
+                    model: searchState?.model,
+                    category: activeCategory || searchState?.category 
+                  })}
+                  className="bg-accent-500 hover:bg-accent-600 text-on-accent font-bold py-3 px-8 rounded-xl transition-all shadow-lg shadow-accent-500/20"
                 >
-                  <ProductCard product={product} />
-                </motion.div>
-              ))}
-            </div>
+                  Request Full Details
+                </button>
+              </div>
+            )}
           </div>
 
         </div>

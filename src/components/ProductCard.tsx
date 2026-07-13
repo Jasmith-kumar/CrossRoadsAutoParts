@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Product } from '../types';
+import { useQuote } from '../context/QuoteContext';
 
 export function ProductCard({ product }: { product: Product }) {
+  const { openQuoteModal } = useQuote();
   return (
     <motion.div
       whileHover={{ y: -5 }}
@@ -60,12 +62,12 @@ export function ProductCard({ product }: { product: Product }) {
             >
               Details
             </Link>
-            <Link
-              to="/contact"
+            <button
+              onClick={() => openQuoteModal({ partName: product.name, partNumber: product.partNumber, category: product.category })}
               className="px-4 py-2 text-sm font-medium text-white bg-accent-500 hover:bg-accent-600 rounded-lg transition-colors shadow-md shadow-accent-500/20"
             >
               Quote
-            </Link>
+            </button>
           </div>
         </div>
       </div>
