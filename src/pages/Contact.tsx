@@ -31,7 +31,7 @@ export function Contact() {
                   <div>
                     <h4 className="font-bold text-lg mb-1">Phone</h4>
                     <p className="text-text-muted mb-2">Toll-Free Sales & Support</p>
-                    <a href="tel:1-800-555-0199" className="text-xl font-bold hover:text-accent-500 transition-colors">1-800-555-0199</a>
+                    <a href="tel:862-658-5656" className="text-xl font-bold hover:text-accent-500 transition-colors">862-658-5656</a>
                   </div>
                 </div>
 
@@ -53,8 +53,8 @@ export function Contact() {
                   <div>
                     <h4 className="font-bold text-lg mb-1">Headquarters</h4>
                     <p className="text-text-muted leading-relaxed">
-                      1234 Automotive Blvd<br/>
-                      Detroit, MI 48201<br/>
+                      2810 Harding Hwy<br/>
+                      NewField, NJ 08344<br/>
                       United States
                     </p>
                   </div>

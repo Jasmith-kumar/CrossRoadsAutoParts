@@ -15,11 +15,11 @@ export function ProductDetails() {
         
         {/* Breadcrumbs */}
         <nav className="flex items-center gap-2 text-sm text-gray-400 mb-8">
-          <Link to="/" className="hover:text-white transition-colors">Home</Link>
+          <Link to="/" className="hover:text-text-main transition-colors">Home</Link>
           <ChevronRight size={14} />
-          <Link to="/shop" className="hover:text-white transition-colors">Shop Parts</Link>
+          <Link to="/shop" className="hover:text-text-main transition-colors">Shop Parts</Link>
           <ChevronRight size={14} />
-          <span className="text-white font-medium">{product.name}</span>
+          <span className="text-text-main font-medium">{product.name}</span>
         </nav>
 
         <div className="glass-panel rounded-3xl p-6 lg:p-10 shadow-2xl shadow-black/50 border border-border-glass mb-12">
@@ -50,11 +50,11 @@ export function ProductDetails() {
                   <span className="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                     <CheckCircle2 size={14} /> In Stock
                   </span>
-                  <span className="bg-white/5 text-white text-xs font-bold px-3 py-1 rounded-full">
+                  <span className="bg-white/5 text-text-main text-xs font-bold px-3 py-1 rounded-full">
                     {product.condition}
                   </span>
                 </div>
-                <h1 className="text-3xl sm:text-4xl font-display font-bold text-white mb-4 leading-tight">
+                <h1 className="text-3xl sm:text-4xl font-display font-bold text-text-main mb-4 leading-tight">
                   {product.name}
                 </h1>
                 <div className="text-4xl font-display font-bold text-accent-500">
@@ -68,25 +68,25 @@ export function ProductDetails() {
                 </p>
 
                 <div className="bg-transparent rounded-xl p-5 border border-border-glass space-y-3">
-                  <h3 className="font-bold text-white flex items-center gap-2 mb-4">
+                  <h3 className="font-bold text-text-main flex items-center gap-2 mb-4">
                     <Info size={18} className="text-accent-500" /> Specifications
                   </h3>
                   <div className="grid grid-cols-3 gap-2 text-sm">
                     <span className="text-gray-400">Part Number:</span>
-                    <span className="col-span-2 font-medium text-white">{product.partNumber}</span>
+                    <span className="col-span-2 font-medium text-text-main">{product.partNumber}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-sm">
                     <span className="text-gray-400">OEM Number:</span>
-                    <span className="col-span-2 font-medium text-white">{product.oemNumber}</span>
+                    <span className="col-span-2 font-medium text-text-main">{product.oemNumber}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-sm">
                     <span className="text-gray-400">Brand:</span>
-                    <span className="col-span-2 font-medium text-white">{product.brand}</span>
+                    <span className="col-span-2 font-medium text-text-main">{product.brand}</span>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-bold text-white mb-3 text-sm uppercase tracking-wider">Features & Testing</h3>
+                  <h3 className="font-bold text-text-main mb-3 text-sm uppercase tracking-wider">Features & Testing</h3>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {product.features?.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-2 text-sm text-text-muted">
@@ -102,11 +102,11 @@ export function ProductDetails() {
               <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-border-glass">
                 <Link
                   to="/contact"
-                  className="flex-1 bg-accent-500 hover:bg-accent-600 text-white px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-lg shadow-accent-500/30 text-center flex items-center justify-center gap-2"
+                  className="flex-1 bg-accent-500 hover:bg-accent-600 text-text-main px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-lg shadow-accent-500/30 text-center flex items-center justify-center gap-2"
                 >
                   Request Final Quote
                 </Link>
-                <button className="sm:w-auto w-full glass-panel border border-border-glass-strong hover:border-white/20 text-white px-8 py-4 rounded-xl text-lg font-bold transition-all flex items-center justify-center">
+                <button className="sm:w-auto w-full glass-panel border border-border-glass-strong hover:border-white/20 text-text-main px-8 py-4 rounded-xl text-lg font-bold transition-all flex items-center justify-center">
                   Call Sales
                 </button>
               </div>
@@ -123,13 +123,13 @@ export function ProductDetails() {
 
         {/* Compatibility Section */}
         <div className="glass-panel rounded-3xl p-6 lg:p-10 shadow-2xl shadow-black/50 border border-border-glass">
-          <h2 className="text-2xl font-display font-bold text-white mb-6 flex items-center gap-2">
+          <h2 className="text-2xl font-display font-bold text-text-main mb-6 flex items-center gap-2">
             <AlertCircle className="text-accent-500" /> Verified Fitment
           </h2>
           <p className="text-text-muted mb-6">This part has been cross-referenced and is guaranteed to fit the following vehicles:</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {product.compatibility.map((vehicle, idx) => (
-              <div key={idx} className="bg-transparent py-3 px-4 rounded-lg text-white font-medium border border-border-glass flex items-center gap-3">
+              <div key={idx} className="bg-transparent py-3 px-4 rounded-lg text-text-main font-medium border border-border-glass flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-green-500" />
                 {vehicle}
               </div>

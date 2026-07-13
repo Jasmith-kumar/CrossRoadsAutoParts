@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Search, ShieldCheck, Truck, Clock, Wrench } from 'lucide-react';
+import { Search, ShieldCheck, Truck, Clock, Wrench, Users, CreditCard, Map } from 'lucide-react';
 import { products, categories, testimonials, years, brands } from '../data/mockData';
 import { ProductCard } from '../components/ProductCard';
 import { CategoryCard } from '../components/CategoryCard';
 import { SectionHeader } from '../components/SectionHeader';
+import { TrustElements } from '../components/TrustElements';
 
 export function Home() {
   const featuredProducts = products.slice(0, 4);
@@ -45,7 +46,7 @@ export function Home() {
                 PREMIUM DIGITAL SHOWROOM
               </span>
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold text-white leading-tight mb-6">
-                Find Quality Used Auto Parts <span className="text-accent-500">With Confidence.</span>
+                Premium Used Engines, Transmissions & Auto Parts <span className="text-accent-500">Across the USA</span>
               </h1>
               <p className="text-xl text-text-muted mb-10 max-w-2xl leading-relaxed">
                 Search thousands of inspected auto parts ready for immediate delivery. Our premium showroom connects you directly with our expert sales team.
@@ -68,6 +69,8 @@ export function Home() {
               </div>
             </motion.div>
           </div>
+
+          <TrustElements />
         </div>
       </section>
 
@@ -193,16 +196,19 @@ export function Home() {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            title="The CrossRoads Advantage"
-            subtitle="Why thousands of mechanics and drivers trust us for their automotive needs."
+            title="Why Choose Us?"
+            subtitle="Our New Jersey location provides efficient access to major East Coast shipping corridors, allowing us to coordinate faster deliveries throughout the United States."
             centered
           />
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mt-16 text-center">
+          <div className="flex flex-wrap justify-center gap-6 mt-16 text-center">
             {[
-              { icon: <ShieldCheck size={40} />, title: "Quality Tested", desc: "Every part undergoes strict inspection before listing." },
-              { icon: <Truck size={40} />, title: "Nationwide Shipping", desc: "Fast, reliable freight and standard shipping options." },
-              { icon: <Clock size={40} />, title: "Standard Warranty", desc: "Included protection for peace of mind on major parts." },
-              { icon: <Wrench size={40} />, title: "Expert Support", desc: "Our team helps you find the exact fit for your vehicle." },
+              { icon: <Map size={40} />, title: "Nationwide Parts Sourcing Network" },
+              { icon: <ShieldCheck size={40} />, title: "Tested OEM Used Parts" },
+              { icon: <Truck size={40} />, title: "Fast Shipping Across the USA" },
+              { icon: <Clock size={40} />, title: "Warranty Coverage Available" },
+              { icon: <Users size={40} />, title: "Dedicated Customer Support" },
+              { icon: <Wrench size={40} />, title: "Commercial & Repair Shop Pricing" },
+              { icon: <CreditCard size={40} />, title: "Secure Payment Options" },
             ].map((feature, idx) => (
               <motion.div
                 key={idx}
@@ -210,11 +216,10 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors backdrop-blur-sm"
+                className="w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(25%-1.5rem)] p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors backdrop-blur-sm flex flex-col items-center"
               >
-                <div className="text-accent-500 mb-6 flex justify-center">{feature.icon}</div>
-                <h3 className="text-xl font-display font-bold mb-3">{feature.title}</h3>
-                <p className="text-text-muted text-sm leading-relaxed">{feature.desc}</p>
+                <div className="text-accent-500 mb-6">{feature.icon}</div>
+                <h3 className="text-lg font-display font-bold">{feature.title}</h3>
               </motion.div>
             ))}
           </div>

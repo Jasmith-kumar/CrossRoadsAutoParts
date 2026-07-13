@@ -19,7 +19,7 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-text-muted text-sm leading-relaxed">
-              Your Trusted Source for Quality Used Auto Parts. We provide inspected, tested, and guaranteed parts for all makes and models.
+              Your Trusted Source for Quality Used Auto Parts. We provide reliable used auto parts solutions backed by warranty and customer support.
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent-500 transition-colors">
@@ -85,11 +85,11 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="text-accent-500 shrink-0 mt-1" size={18} />
-                <span className="text-text-muted text-sm">1234 Automotive Blvd,<br />Detroit, MI 48201</span>
+                <span className="text-text-muted text-sm">2810 Harding Hwy,<br />NewField, NJ 08344</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="text-accent-500 shrink-0" size={18} />
-                <a href="tel:1-800-555-0199" className="text-text-muted hover:text-white text-sm font-medium">1-800-555-0199</a>
+                <a href="tel:862-658-5656" className="text-text-muted hover:text-white text-sm font-medium">862-658-5656</a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="text-accent-500 shrink-0" size={18} />

@@ -19,7 +19,7 @@ export function About() {
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl sm:text-6xl font-display font-bold text-white mb-6"
+            className="text-5xl sm:text-6xl font-display font-bold text-text-main mb-6"
           >
             Setting the Standard in <br/><span className="text-accent-500">Auto Parts Reliability</span>
           </motion.h1>
@@ -27,9 +27,10 @@ export function About() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl text-text-muted max-w-2xl mx-auto"
+            className="text-xl text-text-muted max-w-3xl mx-auto"
           >
-            Since 2004, CrossRoads has been the trusted partner for mechanics, body shops, and drivers nationwide.
+            <strong>Crossroads Auto Parts</strong><br/>
+            Newfield, New Jersey – Serving customers nationwide with quality used engines, transmissions, transfer cases, and OEM auto parts.
           </motion.p>
         </div>
       </section>
@@ -43,7 +44,7 @@ export function About() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl font-display font-bold text-white mb-6">Our Mission</h2>
+              <h2 className="text-3xl font-display font-bold text-text-main mb-6">Our Mission</h2>
               <p className="text-text-muted text-lg leading-relaxed mb-6">
                 At CrossRoads Auto Parts, we believe that repairing your vehicle shouldn't mean compromising on quality or breaking the bank. Our mission is to provide the automotive community with thoroughly inspected, high-quality OEM parts at a fraction of the dealer price.
               </p>
@@ -66,7 +67,7 @@ export function About() {
               </div>
               <div className="absolute -bottom-10 -left-10 glass-panel p-6 rounded-2xl shadow-xl hidden md:block">
                 <div className="text-4xl font-display font-bold text-accent-500 mb-1">20+</div>
-                <div className="text-sm font-bold text-white uppercase tracking-wider">Years of Excellence</div>
+                <div className="text-sm font-bold text-text-main uppercase tracking-wider">Years of Excellence</div>
               </div>
             </motion.div>
           </div>
@@ -92,10 +93,10 @@ export function About() {
                 transition={{ delay: idx * 0.1 }}
                 className="glass-panel p-8 rounded-3xl shadow-2xl shadow-black/50 border border-border-glass text-center"
               >
-                <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-white mx-auto mb-6">
+                <div className="w-16 h-16 bg-header/5 rounded-2xl flex items-center justify-center text-text-main mx-auto mb-6">
                   {value.icon}
                 </div>
-                <h3 className="text-xl font-display font-bold text-white mb-4">{value.title}</h3>
+                <h3 className="text-xl font-display font-bold text-text-main mb-4">{value.title}</h3>
                 <p className="text-text-muted">{value.desc}</p>
               </motion.div>
             ))}
