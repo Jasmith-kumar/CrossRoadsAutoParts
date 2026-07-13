@@ -14,11 +14,13 @@ export function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setStatus('idle');
+    setErrorMessage('');
 
     try {
       const response = await fetch('/api/send-email', {
@@ -34,13 +36,15 @@ export function Contact() {
         })
       });
 
-      if (!response.ok) throw new Error('Failed to send email');
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Failed to send email');
       
       setStatus('success');
       setFormData({ firstName: '', lastName: '', email: '', phone: '', vehicle: '', message: '' });
       setTimeout(() => setStatus('idle'), 5000);
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
+      setErrorMessage(error.message || 'Unknown error');
       setStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -162,7 +166,7 @@ export function Contact() {
                 )}
                 {status === 'error' && (
                   <div className="bg-red-500/20 text-red-400 p-4 rounded-xl text-center border border-red-500/30">
-                    Failed to send message. Please give us a call at 862-658-5656 instead.
+                    Failed to send message. {errorMessage && <span className="block mt-1 text-xs opacity-75">Error: {errorMessage}</span>}
                   </div>
                 )}
                 <button 

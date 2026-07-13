@@ -13,6 +13,7 @@ export function QuoteModal() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   if (!isOpen) return null;
 
@@ -20,6 +21,7 @@ export function QuoteModal() {
     e.preventDefault();
     setIsSubmitting(true);
     setStatus('idle');
+    setErrorMessage('');
     
     // Construct part info string
     const partInfoParts = [];
@@ -42,7 +44,8 @@ export function QuoteModal() {
         })
       });
 
-      if (!response.ok) throw new Error('Failed to send email');
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Failed to send email');
       
       setStatus('success');
       setTimeout(() => {
@@ -50,8 +53,9 @@ export function QuoteModal() {
         setStatus('idle');
         setFormData({ name: '', email: '', phone: '', notes: '' });
       }, 2500);
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
+      setErrorMessage(error.message || 'Unknown error');
       setStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -147,7 +151,7 @@ export function QuoteModal() {
                 )}
                 {status === 'error' && (
                   <div className="bg-red-500/20 text-red-400 p-3 rounded-lg text-sm font-medium text-center border border-red-500/30">
-                    Failed to send request. Please try calling us instead.
+                    Failed to send request. {errorMessage && <span className="block mt-1 text-xs opacity-75">Error: {errorMessage}</span>}
                   </div>
                 )}
                 <button 
