@@ -90,7 +90,7 @@ export function Contact() {
                   <div>
                     <h4 className="font-bold text-lg mb-1">Email</h4>
                     <p className="text-text-muted mb-2">Send us your request</p>
-                    <a href="mailto:sales@crossroadsauto.com" className="text-lg font-medium hover:text-accent-500 transition-colors">sales@crossroadsauto.com</a>
+                    <a href="mailto:sales@crossroadsautoparts.us" className="text-lg font-medium hover:text-accent-500 transition-colors">sales@crossroadsautoparts.us</a>
                   </div>
                 </div>
 

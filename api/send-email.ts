@@ -19,7 +19,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       port: parseInt(process.env.SMTP_PORT || '465'),
       secure: parseInt(process.env.SMTP_PORT || '465') === 465,
       auth: {
-        user: process.env.SMTP_USER || 'Sales@crossroadsautoparts.us',
+        user: process.env.SMTP_USER || 'sales@crossroadsautoparts.us',
         pass: process.env.SMTP_PASS,
       },
     });
@@ -40,8 +40,8 @@ ${notes || 'None provided'}
     `.trim();
 
     await transporter.sendMail({
-      from: `"Crossroads Auto Parts Website" <${process.env.SMTP_USER || 'Sales@crossroadsautoparts.us'}>`,
-      to: process.env.SMTP_USER || 'Sales@crossroadsautoparts.us',
+      from: `"Crossroads Auto Parts Website" <${process.env.SMTP_USER || 'sales@crossroadsautoparts.us'}>`,
+      to: process.env.SMTP_USER || 'sales@crossroadsautoparts.us',
       replyTo: email,
       subject: subject || (partInfo ? `Quote Request: ${partInfo}` : 'General Website Inquiry'),
       text: body,

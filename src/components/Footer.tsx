@@ -93,7 +93,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="text-accent-500 shrink-0" size={18} />
-                <a href="mailto:sales@crossroadsauto.com" className="text-text-muted hover:text-white text-sm">sales@crossroadsauto.com</a>
+                <a href="mailto:sales@crossroadsautoparts.us" className="text-text-muted hover:text-white text-sm">sales@crossroadsautoparts.us</a>
               </li>
             </ul>
 
