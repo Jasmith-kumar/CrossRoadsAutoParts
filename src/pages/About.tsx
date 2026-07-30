@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { SectionHeader } from '../components/SectionHeader';
+import { siteConfig } from '../data/siteConfig';
 import { ShieldCheck, Truck, Users, Medal } from 'lucide-react';
 
 export function About() {
@@ -46,10 +47,13 @@ export function About() {
             >
               <h2 className="text-3xl font-display font-bold text-text-main mb-6">Our Mission</h2>
               <p className="text-text-muted text-lg leading-relaxed mb-6">
-                At CrossRoads Auto Parts, we believe that repairing your vehicle shouldn't mean compromising on quality or breaking the bank. Our mission is to provide the automotive community with thoroughly inspected, high-quality OEM parts at a fraction of the dealer price.
+                {siteConfig.companyDescription}
+              </p>
+              <p className="text-text-muted text-lg leading-relaxed mb-6">
+                {siteConfig.logisticsAdvantage}
               </p>
               <p className="text-text-muted text-lg leading-relaxed">
-                We operate massive climate-controlled warehouse facilities where every engine, transmission, and body panel is cataloged, tested, and stored with care until it's ready to bring another vehicle back to life.
+                Located at {siteConfig.address.full}, we serve customers nationwide with quality used engines, transmissions, transfer cases, and OEM auto parts.
               </p>
             </motion.div>
             <motion.div
@@ -117,9 +121,22 @@ export function About() {
             <p className="text-text-muted text-lg leading-relaxed mb-4">
               <strong className="text-text-main">Legal Business Name:</strong> RRT IT Solutions
             </p>
-            <p className="text-text-muted text-lg leading-relaxed">
+            <p className="text-text-muted text-lg leading-relaxed mb-8">
               Crossroads Auto Parts is a brand operated and managed by RRT IT Solutions. RRT IT Solutions provides online automotive parts sourcing, customer support, and order management services for Crossroads Auto Parts.
             </p>
+
+            <div className="text-left glass-panel rounded-2xl p-8 border border-border-glass">
+              <h3 className="text-xl font-display font-bold text-text-main mb-2">Contact Information</h3>
+              <p className="text-text-muted">
+                <strong className="text-text-main">Email:</strong>{' '}
+                <a
+                  href={`mailto:${siteConfig.contactPerson.email}`}
+                  className="text-accent-500 hover:text-accent-600 transition-colors"
+                >
+                  {siteConfig.contactPerson.email}
+                </a>
+              </p>
+            </div>
           </motion.div>
         </div>
       </section>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Mail, MapPin, Phone, Clock, Send } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
+import { siteConfig } from '../data/siteConfig';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -79,7 +80,7 @@ export function Contact() {
                   <div>
                     <h4 className="font-bold text-lg mb-1">Phone</h4>
                     <p className="text-text-muted mb-2">Toll-Free Sales & Support</p>
-                    <a href="tel:862-658-5656" className="text-xl font-bold hover:text-accent-500 transition-colors">862-658-5656</a>
+                    <a href={siteConfig.phoneTel} className="text-xl font-bold hover:text-accent-500 transition-colors">{siteConfig.phone}</a>
                   </div>
                 </div>
 
@@ -90,7 +91,7 @@ export function Contact() {
                   <div>
                     <h4 className="font-bold text-lg mb-1">Email</h4>
                     <p className="text-text-muted mb-2">Send us your request</p>
-                    <a href="mailto:sales@crossroadsautoparts.us" className="text-lg font-medium hover:text-accent-500 transition-colors">sales@crossroadsautoparts.us</a>
+                    <a href={`mailto:${siteConfig.email}`} className="text-lg font-medium hover:text-accent-500 transition-colors">{siteConfig.email}</a>
                   </div>
                 </div>
 
@@ -101,8 +102,8 @@ export function Contact() {
                   <div>
                     <h4 className="font-bold text-lg mb-1">US Customer Support</h4>
                     <p className="text-text-muted leading-relaxed">
-                      2810 Harding Hwy<br/>
-                      NewField, NJ 08344<br/>
+                      {siteConfig.address.line1}<br/>
+                      {siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.zip}<br/>
                       United States
                     </p>
                   </div>
@@ -144,7 +145,7 @@ export function Contact() {
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-white">Phone Number *</label>
-                  <input required value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} type="tel" className="w-full bg-transparent border border-border-glass rounded-xl px-4 py-3 focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 text-white transition-colors" placeholder="(555) 123-4567" />
+                  <input required value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} type="tel" className="w-full bg-transparent border border-border-glass rounded-xl px-4 py-3 focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 text-white transition-colors" placeholder={siteConfig.phone} />
                 </div>
               </div>
 

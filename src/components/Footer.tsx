@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, ArrowRight } from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
 
 export function Footer() {
   return (
@@ -85,15 +86,19 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="text-accent-500 shrink-0 mt-1" size={18} />
-                <span className="text-text-muted text-sm">2810 Harding Hwy,<br />NewField, NJ 08344</span>
+                <span className="text-text-muted text-sm">
+                  <span className="block font-bold text-white mb-1">US Customer Support</span>
+                  {siteConfig.address.line1},<br />
+                  {siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.zip}
+                </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="text-accent-500 shrink-0" size={18} />
-                <a href="tel:862-658-5656" className="text-text-muted hover:text-white text-sm font-medium">862-658-5656</a>
+                <a href={siteConfig.phoneTel} className="text-text-muted hover:text-white text-sm font-medium">{siteConfig.phone}</a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="text-accent-500 shrink-0" size={18} />
-                <a href="mailto:sales@crossroadsautoparts.us" className="text-text-muted hover:text-white text-sm">sales@crossroadsautoparts.us</a>
+                <a href={`mailto:${siteConfig.email}`} className="text-text-muted hover:text-white text-sm">{siteConfig.email}</a>
               </li>
             </ul>
 

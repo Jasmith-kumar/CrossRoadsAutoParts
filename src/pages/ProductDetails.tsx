@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { CheckCircle2, AlertCircle, ShieldCheck, Truck, Package, Info, ChevronRight } from 'lucide-react';
 import { products } from '../data/mockData';
+import { siteConfig } from '../data/siteConfig';
 import { useQuote } from '../context/QuoteContext';
 
 export function ProductDetails() {
@@ -108,9 +109,12 @@ export function ProductDetails() {
                 >
                   Request Final Quote
                 </button>
-                <button className="sm:w-auto w-full glass-panel border border-border-glass-strong hover:border-white/20 text-text-main px-8 py-4 rounded-xl text-lg font-bold transition-all flex items-center justify-center">
-                  Call Sales
-                </button>
+                <a
+                  href={siteConfig.phoneTel}
+                  className="sm:w-auto w-full glass-panel border border-border-glass-strong hover:border-accent-500 text-text-main px-8 py-4 rounded-xl text-lg font-bold transition-all flex items-center justify-center"
+                >
+                  Call {siteConfig.phone}
+                </a>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-4 text-xs text-gray-400 justify-center sm:justify-start">

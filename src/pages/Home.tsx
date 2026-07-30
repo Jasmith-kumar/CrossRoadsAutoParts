@@ -7,6 +7,7 @@ import { ProductCard } from '../components/ProductCard';
 import { CategoryCard } from '../components/CategoryCard';
 import { SectionHeader } from '../components/SectionHeader';
 import { TrustElements } from '../components/TrustElements';
+import { siteConfig } from '../data/siteConfig';
 
 export function Home() {
   const [searchParams, setSearchParams] = useState({
@@ -211,8 +212,28 @@ export function Home() {
         </div>
       </section>
 
+      {/* Location & Sourcing */}
+      <section className="py-24 bg-transparent">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <SectionHeader
+            title="South Jersey Parts Sourcing Hub"
+            subtitle={siteConfig.companyDescription}
+            centered
+          />
+          <p className="text-text-muted text-lg leading-relaxed max-w-3xl mx-auto">
+            {siteConfig.logisticsAdvantage}
+          </p>
+          <p className="mt-8 text-text-main font-semibold">
+            <a href={siteConfig.phoneTel} className="hover:text-accent-500 transition-colors">
+              Call {siteConfig.phone}
+            </a>
+            <span className="text-text-muted font-normal"> · {siteConfig.address.full}</span>
+          </p>
+        </div>
+      </section>
+
       {/* Why Choose Us */}
-      <section className="py-24 bg-transparent text-white relative overflow-hidden">
+      <section className="py-24 bg-header text-on-header relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
            <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -226,18 +247,19 @@ export function Home() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="Why Choose Us?"
-            subtitle="Our New Jersey location provides efficient access to major East Coast shipping corridors, allowing us to coordinate faster deliveries throughout the United States."
+            subtitle={siteConfig.logisticsAdvantage}
             centered
+            inverted
           />
           <div className="flex flex-wrap justify-center gap-6 mt-16 text-center">
             {[
-              { icon: <Map size={40} />, title: "Nationwide Parts Sourcing Network" },
-              { icon: <ShieldCheck size={40} />, title: "Tested OEM Used Parts" },
-              { icon: <Truck size={40} />, title: "Fast Shipping Across the USA" },
-              { icon: <Clock size={40} />, title: "Warranty Coverage Available" },
-              { icon: <Users size={40} />, title: "Dedicated Customer Support" },
-              { icon: <Wrench size={40} />, title: "Commercial & Repair Shop Pricing" },
-              { icon: <CreditCard size={40} />, title: "Secure Payment Options" },
+              { icon: <Map size={40} />, title: siteConfig.whyChooseUs[0] },
+              { icon: <ShieldCheck size={40} />, title: siteConfig.whyChooseUs[1] },
+              { icon: <Truck size={40} />, title: siteConfig.whyChooseUs[2] },
+              { icon: <Clock size={40} />, title: siteConfig.whyChooseUs[3] },
+              { icon: <Users size={40} />, title: siteConfig.whyChooseUs[4] },
+              { icon: <Wrench size={40} />, title: siteConfig.whyChooseUs[5] },
+              { icon: <CreditCard size={40} />, title: siteConfig.whyChooseUs[6] },
             ].map((feature, idx) => (
               <motion.div
                 key={idx}
@@ -245,15 +267,15 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(25%-1.5rem)] p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors backdrop-blur-sm flex flex-col items-center"
+                className="w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(25%-1.5rem)] p-6 rounded-2xl bg-on-header/10 border border-on-header/15 hover:bg-on-header/15 transition-colors flex flex-col items-center"
               >
-                <div className="text-accent-500 mb-6">{feature.icon}</div>
-                <h3 className="text-lg font-display font-bold">{feature.title}</h3>
+                <div className="text-accent-400 mb-6">{feature.icon}</div>
+                <h3 className="text-lg font-display font-bold text-on-header">{feature.title}</h3>
               </motion.div>
             ))}
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 pt-12 border-t border-white/10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 pt-12 border-t border-on-header/15">
             {[
               { number: "50,000+", label: "Available Parts" },
               { number: "10,000+", label: "Satisfied Customers" },
@@ -261,8 +283,8 @@ export function Home() {
               { number: "20+", label: "Years Experience" },
             ].map((stat, idx) => (
               <div key={idx} className="text-center">
-                <div className="text-4xl md:text-5xl font-display font-bold text-white mb-2">{stat.number}</div>
-                <div className="text-accent-500 font-bold uppercase tracking-wider text-xs md:text-sm">{stat.label}</div>
+                <div className="text-4xl md:text-5xl font-display font-bold text-on-header mb-2">{stat.number}</div>
+                <div className="text-accent-400 font-bold uppercase tracking-wider text-xs md:text-sm">{stat.label}</div>
               </div>
             ))}
           </div>

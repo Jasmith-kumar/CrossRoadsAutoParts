@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Search, Phone } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { siteConfig } from '../data/siteConfig';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -37,9 +38,9 @@ export function Header() {
             Locate quality tested OEM used auto parts with nationwide shipping.
           </p>
           <div className="flex items-center gap-6 w-full sm:w-auto justify-between sm:justify-end">
-            <a href="tel:862-658-5656" className="flex items-center gap-2 hover:text-accent-400 transition-colors">
+            <a href={siteConfig.phoneTel} className="flex items-center gap-2 hover:text-accent-400 transition-colors">
               <Phone size={14} />
-              <span className="font-medium">862-658-5656</span>
+              <span className="font-medium">{siteConfig.phone}</span>
             </a>
             <div className="flex gap-4">
               <Link to="/warranty" className="hover:text-accent-400 transition-colors">Warranty</Link>
