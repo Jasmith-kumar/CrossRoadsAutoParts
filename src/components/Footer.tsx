@@ -126,7 +126,10 @@ export function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-text-muted">
-          <p>&copy; {new Date().getFullYear()} CrossRoads Auto Parts. All rights reserved.</p>
+          <div className="text-center md:text-left">
+            <p>&copy; {new Date().getFullYear()} CrossRoads Auto Parts. All rights reserved.</p>
+            <p className="mt-1">Affiliated to RRT IT Solutions and Timmareddy</p>
+          </div>
           <div className="flex gap-4">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-white transition-colors">Terms of Service</a>

@@ -103,6 +103,26 @@ export function About() {
           </div>
         </div>
       </section>
+
+      {/* Company Information */}
+      <section className="py-24 glass-panel">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <h2 className="text-3xl font-display font-bold text-text-main mb-6">Company Information</h2>
+            <p className="text-text-muted text-lg leading-relaxed mb-4">
+              <strong className="text-text-main">Legal Business Name:</strong> RRT IT Solutions
+            </p>
+            <p className="text-text-muted text-lg leading-relaxed">
+              Crossroads Auto Parts is a brand operated and managed by RRT IT Solutions. RRT IT Solutions provides online automotive parts sourcing, customer support, and order management services for Crossroads Auto Parts.
+            </p>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -99,7 +99,7 @@ export function Contact() {
                     <MapPin className="text-accent-500" size={24} />
                   </div>
                   <div>
-                    <h4 className="font-bold text-lg mb-1">Headquarters</h4>
+                    <h4 className="font-bold text-lg mb-1">US Customer Support</h4>
                     <p className="text-text-muted leading-relaxed">
                       2810 Harding Hwy<br/>
                       NewField, NJ 08344<br/>
